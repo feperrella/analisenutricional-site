@@ -1,0 +1,74 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "source": "home.html",
+      "title": "Análise nutricional por Erika Alvarenga",
+      "description": "Análise nutricional, acompanhamento nutricional, alimentação de acordo com seu estilo de vida, atividades físicas e necessidades!",
+      "og": "istoe-2022"
+    },
+    {
+      "path": "/erika-alvarenga-nutricionista/",
+      "source": "perfil.html",
+      "title": "Perfil de Erika Alvarenga, nutricionista",
+      "description": "Conheça Erika Alvarenga, nutricionista formada pela São Camilo, especialista em fisiologia do exercício e pós-graduada em saúde da mulher pela USP.",
+      "og": "istoe-2022"
+    },
+    {
+      "path": "/servicos/",
+      "source": "servicos.html",
+      "title": "Serviços de análise nutricional | Erika Alvarenga",
+      "description": "Acompanhamento nutricional em todas as fases da vida: avaliação, metas e educação alimentar para famílias, esportistas e quem tem objetivos de saúde.",
+      "og": "istoe-2022"
+    },
+    {
+      "path": "/servicos/nutrihome/",
+      "source": "nutrihome.html",
+      "title": "Nutrihome — atendimento familiar | Erika Alvarenga",
+      "description": "Nutrihome leva o nutricionista até você: cardápios, compras, cozinha e acompanhamento individual ou familiar em São Paulo e Sorocaba.",
+      "og": "istoe-2022"
+    },
+    {
+      "path": "/servicos/nutrioffice/",
+      "source": "nutrioffice.html",
+      "title": "Nutrioffice — nutrição no trabalho | Erika Alvarenga",
+      "description": "Nutrioffice ensina a conciliar boa alimentação, atividade física e sono na rotina de trabalho, com a nutricionista Erika Alvarenga.",
+      "og": "istoe-2022"
+    },
+    {
+      "path": "/servicos/nutricoaching/",
+      "source": "nutricoaching.html",
+      "title": "Nutricoaching | Erika Alvarenga",
+      "description": "Nutricoaching aplica o coaching à alimentação: objetivos com prazo para pessoas, empresas, escolas, restaurantes e equipes.",
+      "og": "istoe-2022"
+    },
+    {
+      "path": "/servicos/nutrisports/",
+      "source": "nutrisports.html",
+      "title": "Nutrisports — nutrição e esporte | Erika Alvarenga",
+      "description": "Nutrisports é o acompanhamento alimentar de Erika Alvarenga para quem treina, com foco em saúde, rendimento e composição corporal.",
+      "og": "correndo"
+    },
+    {
+      "path": "/servicos/consultorio/",
+      "source": "consultorio.html",
+      "title": "Consultório | Erika Alvarenga",
+      "description": "No consultório, Erika Alvarenga faz avaliação nutricional detalhada e ajusta o plano conforme a sua evolução, unindo consciência alimentar e gastronomia.",
+      "og": "istoe-2022"
+    },
+    {
+      "path": "/imprensa/",
+      "source": "imprensa.html",
+      "title": "Imprensa | Erika Alvarenga",
+      "description": "Erika Alvarenga na imprensa: TEM Notícias (Globo, 2026), IstoÉ e revistas de saúde, esporte e alimentação desde 2005.",
+      "og": "globo-tem"
+    },
+    {
+      "path": "/contato/",
+      "source": "contato.html",
+      "title": "Contato | Erika Alvarenga",
+      "description": "Fale com Erika Alvarenga por WhatsApp, telefone ou e-mail. Consultórios em São Paulo, Vila Mariana, e em Sorocaba. Formulário de contato.",
+      "og": "istoe-2022"
+    }
+  ]
+}

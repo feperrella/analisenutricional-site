@@ -1,0 +1,532 @@
+{
+  "nutrihome3": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "webp": "/assets/img/nutrihome3-200.webp",
+        "jpg": "/assets/img/nutrihome3-200.jpg"
+      }
+    ]
+  },
+  "v02-ciclovias-2015": {
+    "variants": [
+      {
+        "w": 480,
+        "h": 640,
+        "webp": "/assets/img/v02-ciclovias-2015-480.webp"
+      },
+      {
+        "w": 720,
+        "h": 960,
+        "jpg": "/assets/img/v02-ciclovias-2015-720.jpg",
+        "webp": "/assets/img/v02-ciclovias-2015-720.webp"
+      }
+    ]
+  },
+  "sabor-2008": {
+    "variants": [
+      {
+        "w": 640,
+        "h": 480,
+        "webp": "/assets/img/sabor-2008-640.webp"
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "webp": "/assets/img/sabor-2008-1024.webp",
+        "jpg": "/assets/img/sabor-2008-1024.jpg"
+      }
+    ]
+  },
+  "nutricoaching2": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "jpg": "/assets/img/nutricoaching2-200.jpg",
+        "webp": "/assets/img/nutricoaching2-200.webp"
+      }
+    ]
+  },
+  "nutrioffice1": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "webp": "/assets/img/nutrioffice1-200.webp",
+        "jpg": "/assets/img/nutrioffice1-200.jpg"
+      }
+    ]
+  },
+  "servicos3": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "webp": "/assets/img/servicos3-200.webp",
+        "jpg": "/assets/img/servicos3-200.jpg"
+      }
+    ]
+  },
+  "arcangeli-2007": {
+    "variants": [
+      {
+        "w": 480,
+        "h": 421,
+        "webp": "/assets/img/arcangeli-2007-480.webp"
+      },
+      {
+        "w": 720,
+        "h": 631,
+        "jpg": "/assets/img/arcangeli-2007-720.jpg",
+        "webp": "/assets/img/arcangeli-2007-720.webp"
+      }
+    ]
+  },
+  "icon-nutrihome": {
+    "variants": [
+      {
+        "w": 58,
+        "h": 58,
+        "png": "/assets/img/icon-nutrihome.png",
+        "webp": "/assets/img/icon-nutrihome.webp"
+      }
+    ]
+  },
+  "nutrioffice2": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "jpg": "/assets/img/nutrioffice2-200.jpg",
+        "webp": "/assets/img/nutrioffice2-200.webp"
+      }
+    ]
+  },
+  "witch-2005": {
+    "variants": [
+      {
+        "w": 640,
+        "h": 480,
+        "webp": "/assets/img/witch-2005-640.webp"
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "jpg": "/assets/img/witch-2005-1024.jpg",
+        "webp": "/assets/img/witch-2005-1024.webp"
+      }
+    ]
+  },
+  "uma-2006": {
+    "variants": [
+      {
+        "w": 640,
+        "h": 480,
+        "webp": "/assets/img/uma-2006-640.webp"
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "webp": "/assets/img/uma-2006-1024.webp",
+        "jpg": "/assets/img/uma-2006-1024.jpg"
+      }
+    ]
+  },
+  "running-2007": {
+    "variants": [
+      {
+        "w": 640,
+        "h": 364,
+        "webp": "/assets/img/running-2007-640.webp"
+      },
+      {
+        "w": 1024,
+        "h": 582,
+        "webp": "/assets/img/running-2007-1024.webp",
+        "jpg": "/assets/img/running-2007-1024.jpg"
+      }
+    ]
+  },
+  "v02-2008": {
+    "variants": [
+      {
+        "w": 640,
+        "h": 480,
+        "webp": "/assets/img/v02-2008-640.webp"
+      },
+      {
+        "w": 1024,
+        "h": 768,
+        "webp": "/assets/img/v02-2008-1024.webp",
+        "jpg": "/assets/img/v02-2008-1024.jpg"
+      }
+    ]
+  },
+  "icon-nutrioffice": {
+    "variants": [
+      {
+        "w": 58,
+        "h": 58,
+        "webp": "/assets/img/icon-nutrioffice.webp",
+        "png": "/assets/img/icon-nutrioffice.png"
+      }
+    ]
+  },
+  "sportlife-2014": {
+    "variants": [
+      {
+        "w": 480,
+        "h": 480,
+        "webp": "/assets/img/sportlife-2014-480.webp"
+      },
+      {
+        "w": 720,
+        "h": 720,
+        "jpg": "/assets/img/sportlife-2014-720.jpg",
+        "webp": "/assets/img/sportlife-2014-720.webp"
+      }
+    ]
+  },
+  "sport-life-2008": {
+    "variants": [
+      {
+        "w": 576,
+        "h": 720,
+        "webp": "/assets/img/sport-life-2008-576.webp",
+        "jpg": "/assets/img/sport-life-2008-576.jpg"
+      }
+    ]
+  },
+  "barbara-2009": {
+    "variants": [
+      {
+        "w": 480,
+        "h": 405,
+        "webp": "/assets/img/barbara-2009-480.webp"
+      },
+      {
+        "w": 900,
+        "h": 760,
+        "jpg": "/assets/img/barbara-2009-900.jpg",
+        "webp": "/assets/img/barbara-2009-900.webp"
+      }
+    ]
+  },
+  "servicos2": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "webp": "/assets/img/servicos2-200.webp",
+        "jpg": "/assets/img/servicos2-200.jpg"
+      }
+    ]
+  },
+  "nutrisports3": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "jpg": "/assets/img/nutrisports3-200.jpg",
+        "webp": "/assets/img/nutrisports3-200.webp"
+      }
+    ]
+  },
+  "globo-tem": {
+    "variants": [
+      {
+        "w": 384,
+        "h": 216,
+        "webp": "/assets/img/globo-tem-384.webp",
+        "jpg": "/assets/img/globo-tem-384.jpg"
+      }
+    ]
+  },
+  "o2-aguas-2014": {
+    "variants": [
+      {
+        "w": 480,
+        "h": 480,
+        "webp": "/assets/img/o2-aguas-2014-480.webp"
+      },
+      {
+        "w": 720,
+        "h": 720,
+        "jpg": "/assets/img/o2-aguas-2014-720.jpg",
+        "webp": "/assets/img/o2-aguas-2014-720.webp"
+      }
+    ]
+  },
+  "nutrisports2": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "jpg": "/assets/img/nutrisports2-200.jpg",
+        "webp": "/assets/img/nutrisports2-200.webp"
+      }
+    ]
+  },
+  "consultorio1": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "webp": "/assets/img/consultorio1-200.webp",
+        "jpg": "/assets/img/consultorio1-200.jpg"
+      }
+    ]
+  },
+  "consultorio2": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "jpg": "/assets/img/consultorio2-200.jpg",
+        "webp": "/assets/img/consultorio2-200.webp"
+      }
+    ]
+  },
+  "mama-mia-2009": {
+    "variants": [
+      {
+        "w": 480,
+        "h": 336,
+        "webp": "/assets/img/mama-mia-2009-480.webp"
+      },
+      {
+        "w": 960,
+        "h": 672,
+        "webp": "/assets/img/mama-mia-2009-960.webp",
+        "jpg": "/assets/img/mama-mia-2009-960.jpg"
+      }
+    ]
+  },
+  "nutricoaching3": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "jpg": "/assets/img/nutricoaching3-200.jpg",
+        "webp": "/assets/img/nutricoaching3-200.webp"
+      }
+    ]
+  },
+  "nutrioffice3": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "jpg": "/assets/img/nutrioffice3-200.jpg",
+        "webp": "/assets/img/nutrioffice3-200.webp"
+      }
+    ]
+  },
+  "logo": {
+    "variants": [
+      {
+        "w": 280,
+        "h": 58,
+        "webp": "/assets/img/logo-280.webp"
+      },
+      {
+        "w": 500,
+        "h": 104,
+        "webp": "/assets/img/logo.webp",
+        "png": "/assets/img/logo.png"
+      }
+    ]
+  },
+  "ovos": {
+    "variants": [
+      {
+        "w": 400,
+        "h": 251,
+        "webp": "/assets/img/ovos-400.webp"
+      },
+      {
+        "w": 615,
+        "h": 386,
+        "jpg": "/assets/img/ovos-615.jpg",
+        "webp": "/assets/img/ovos-615.webp"
+      }
+    ]
+  },
+  "lousa": {
+    "variants": [
+      {
+        "w": 400,
+        "h": 251,
+        "webp": "/assets/img/lousa-400.webp"
+      },
+      {
+        "w": 615,
+        "h": 386,
+        "jpg": "/assets/img/lousa-615.jpg",
+        "webp": "/assets/img/lousa-615.webp"
+      }
+    ]
+  },
+  "servicos1": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "jpg": "/assets/img/servicos1-200.jpg",
+        "webp": "/assets/img/servicos1-200.webp"
+      }
+    ]
+  },
+  "correndo": {
+    "variants": [
+      {
+        "w": 400,
+        "h": 251,
+        "webp": "/assets/img/correndo-400.webp"
+      },
+      {
+        "w": 615,
+        "h": 386,
+        "webp": "/assets/img/correndo-615.webp",
+        "jpg": "/assets/img/correndo-615.jpg"
+      }
+    ]
+  },
+  "nutrihome2": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "jpg": "/assets/img/nutrihome2-200.jpg",
+        "webp": "/assets/img/nutrihome2-200.webp"
+      }
+    ]
+  },
+  "istoe-2022": {
+    "variants": [
+      {
+        "w": 640,
+        "h": 360,
+        "webp": "/assets/img/istoe-2022-640.webp"
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "webp": "/assets/img/istoe-2022-1280.webp",
+        "jpg": "/assets/img/istoe-2022-1280.jpg"
+      }
+    ]
+  },
+  "icon-nutricoaching": {
+    "variants": [
+      {
+        "w": 58,
+        "h": 58,
+        "png": "/assets/img/icon-nutricoaching.png",
+        "webp": "/assets/img/icon-nutricoaching.webp"
+      }
+    ]
+  },
+  "frutas": {
+    "variants": [
+      {
+        "w": 400,
+        "h": 251,
+        "webp": "/assets/img/frutas-400.webp"
+      },
+      {
+        "w": 615,
+        "h": 386,
+        "jpg": "/assets/img/frutas-615.jpg",
+        "webp": "/assets/img/frutas-615.webp"
+      }
+    ]
+  },
+  "o2-vilao-2014": {
+    "variants": [
+      {
+        "w": 480,
+        "h": 480,
+        "webp": "/assets/img/o2-vilao-2014-480.webp"
+      },
+      {
+        "w": 720,
+        "h": 720,
+        "jpg": "/assets/img/o2-vilao-2014-720.jpg",
+        "webp": "/assets/img/o2-vilao-2014-720.webp"
+      }
+    ]
+  },
+  "hidratam-2015": {
+    "variants": [
+      {
+        "w": 480,
+        "h": 480,
+        "webp": "/assets/img/hidratam-2015-480.webp"
+      },
+      {
+        "w": 720,
+        "h": 720,
+        "jpg": "/assets/img/hidratam-2015-720.jpg",
+        "webp": "/assets/img/hidratam-2015-720.webp"
+      }
+    ]
+  },
+  "vivasaude-2014": {
+    "variants": [
+      {
+        "w": 480,
+        "h": 480,
+        "webp": "/assets/img/vivasaude-2014-480.webp"
+      },
+      {
+        "w": 720,
+        "h": 720,
+        "jpg": "/assets/img/vivasaude-2014-720.jpg",
+        "webp": "/assets/img/vivasaude-2014-720.webp"
+      }
+    ]
+  },
+  "nutricoaching1": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "webp": "/assets/img/nutricoaching1-200.webp",
+        "jpg": "/assets/img/nutricoaching1-200.jpg"
+      }
+    ]
+  },
+  "nutrihome1": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "jpg": "/assets/img/nutrihome1-200.jpg",
+        "webp": "/assets/img/nutrihome1-200.webp"
+      }
+    ]
+  },
+  "nutrisports1": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "webp": "/assets/img/nutrisports1-200.webp",
+        "jpg": "/assets/img/nutrisports1-200.jpg"
+      }
+    ]
+  },
+  "consultorio3": {
+    "variants": [
+      {
+        "w": 200,
+        "h": 138,
+        "webp": "/assets/img/consultorio3-200.webp",
+        "jpg": "/assets/img/consultorio3-200.jpg"
+      }
+    ]
+  }
+}
