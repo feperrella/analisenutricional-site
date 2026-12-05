@@ -32,12 +32,13 @@
         <p><a class="btn btn-primary" href="[[whatsapp]]">Chamar no WhatsApp</a></p>
       </article>
     </div>
-    <form id="contato-form" class="panel form-grid" action="/api/contato" method="post">
+    <form id="contato-form" class="panel form-grid" method="post" action="[[form-action]]" data-formspree="[[form-endpoint]]">
       <h2>Mensagem</h2>
       <div class="hp" aria-hidden="true">
-        <label for="contato_extra">Deixe este campo em branco</label>
-        <input id="contato_extra" name="contato_extra" type="text" tabindex="-1" autocomplete="off">
+        <label for="_gotcha">Deixe este campo em branco</label>
+        <input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
       </div>
+      <input type="hidden" name="_subject" value="Mensagem pelo site — Análise Nutricional">
       <div>
         <label for="nome">Nome</label>
         <input id="nome" name="nome" type="text" required maxlength="200" autocomplete="name">
@@ -56,6 +57,10 @@
       </div>
       <button type="submit">Enviar</button>
       <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      <template id="form-fallback">Não foi possível enviar agora. Chame no <a href="[[whatsapp]]">WhatsApp</a> ou escreva para [[email]].</template>
+      <noscript>
+        <p class="form-status">Se o formulário não confirmar o envio, chame no <a href="[[whatsapp]]">WhatsApp</a> ou escreva para [[email]].</p>
+      </noscript>
     </form>
   </div>
 </div>

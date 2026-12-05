@@ -21,6 +21,11 @@ WHATSAPP = (
     "%20sobre%20acompanhamento%20nutricional."
 )
 
+# URL do formulário no Formspree, no formato https://formspree.io/f/xxxxxxxx.
+# Deixe vazio até Fernando criar o formulário. O site publica mesmo assim:
+# o envio fica desligado e a página de contato indica WhatsApp e e-mail.
+FORMSPREE_ENDPOINT = ""
+
 NAV = [
     {"href": "/erika-alvarenga-nutricionista/", "label": "Perfil"},
     {
@@ -109,6 +114,15 @@ def service_nav(current: str) -> str:
     return f'<nav class="subnav" aria-label="Serviços">{"".join(links)}</nav>'
 
 
+def formspree_endpoint() -> str:
+    value = FORMSPREE_ENDPOINT.strip()
+    if not value or "xxxxxxxx" in value:
+        return ""
+    if not value.startswith("https://formspree.io/"):
+        raise SystemExit("FORMSPREE_ENDPOINT precisa começar com https://formspree.io/")
+    return value
+
+
 def expand(source: str, current: str) -> str:
     def repl(match: re.Match) -> str:
         kind = match.group(1)
@@ -122,12 +136,15 @@ def expand(source: str, current: str) -> str:
         return match.group(0)
 
     text = TOKEN_RE.sub(repl, source)
+    endpoint = formspree_endpoint()
     replacements = {
         "[[phone-sp]]": '<a href="tel:+5511992243247">+55 11 99224-3247</a>',
         "[[phone-so]]": '<a href="tel:+5515991540407">+55 15 99154-0407</a>',
         "[[email]]": '<a href="mailto:analisenutricional@gmail.com">analisenutricional@gmail.com</a>',
         "[[whatsapp]]": WHATSAPP,
         "[[year]]": "2026",
+        "[[form-action]]": endpoint or "/contato/",
+        "[[form-endpoint]]": endpoint,
     }
     for key, value in replacements.items():
         text = text.replace(key, value)
@@ -282,6 +299,58 @@ def write_sitemap(pages: list[dict]) -> None:
     )
 
 
+REDIRECT_PAGE = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{canonical}">
+<meta http-equiv="refresh" content="0; url={url}">
+<title>Página movida</title>
+</head>
+<body>
+<p>Esta página mudou de endereço. <a href="{url}">Continuar</a>.</p>
+</body>
+</html>
+"""
+
+
+def write_redirect_fallbacks(pages: list[dict]) -> int:
+    """Páginas mínimas para hosts que ignoram _redirects."""
+    published = {page["path"].rstrip("/") or "/" for page in pages}
+    count = 0
+    for raw in (SRC / "_redirects").read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split()
+        if len(parts) != 3 or parts[2] != "301":
+            raise SystemExit(f"Regra de redirect inesperada: {raw}")
+        source, target = parts[0], parts[1]
+        if not source.startswith("/") or not target.startswith("/"):
+            raise SystemExit(f"Redirect precisa de caminho absoluto: {source} {target}")
+        bare = source.rstrip("/") or "/"
+        if bare in published:
+            raise SystemExit(f"Redirect colide com página real: {source}")
+        rel = source.strip("/")
+        dest = DIST / rel / "index.html" if source.endswith("/") else DIST / f"{rel}.html"
+        if dest.exists():
+            raise SystemExit(f"Fallback sobrescreveria {dest}")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(
+            REDIRECT_PAGE.format(
+                canonical=html.escape(page_url(target), quote=True),
+                url=html.escape(target, quote=True),
+            ),
+            encoding="utf-8",
+        )
+        count += 1
+    if count == 0:
+        raise SystemExit("Nenhum redirect em src/_redirects")
+    return count
+
+
 def copy_assets() -> None:
     for folder in ("img", "fonts", "video"):
         source = ROOT / "assets" / folder
@@ -327,6 +396,8 @@ def main() -> None:
     # 404 is not a public URL we advertise; keep it out of the sitemap.
     (DIST / "404.html").write_text(missing, encoding="utf-8")
     write_sitemap(pages)
+    fallbacks = write_redirect_fallbacks(pages)
+    print("redirect fallbacks", fallbacks)
     print("ok", DIST)
 
 

@@ -1,6 +1,6 @@
 # Análise Nutricional — site estático
 
-Site da nutricionista Erika Alvarenga (São Paulo e Sorocaba), refeito a partir de [analisenutricional.com.br](https://www.analisenutricional.com.br/). É HTML, CSS e um pouco de JavaScript, sem framework e sem WordPress. O resultado fica em `dist/` e está pronto para o Cloudflare Pages.
+Site da nutricionista Erika Alvarenga (São Paulo e Sorocaba), refeito a partir de [analisenutricional.com.br](https://www.analisenutricional.com.br/). É HTML, CSS e um pouco de JavaScript, sem framework e sem WordPress. O resultado fica em `dist/` e está pronto para a UQBITZ em runtime estático.
 
 Este repositório não publica o site e não mexe em DNS.
 
@@ -14,11 +14,10 @@ Este repositório não publica o site e não mexe em DNS.
 | `src/partials/` | Cabeçalho e rodapé visíveis |
 | `src/css/site.css` | Estilo |
 | `src/js/site.js` | Menu no celular, ampliação das imagens da imprensa e envio do formulário |
-| `src/_redirects` e `src/_headers` | Regras copiadas para `dist/` |
+| `src/_redirects` e `src/_headers` | Copiados para `dist/`. O build também gera uma página HTML de reserva para cada URL de `_redirects` |
 | `assets/img` e `assets/fonts` | Imagens WebP/JPEG e as fontes |
 | `assets/images.json` | Medidas usadas pelo build nas tags `srcset` |
-| `functions/api/contato.js` | Função do Pages que recebe o formulário |
-| `build.py` | Gera `dist/` |
+| `build.py` | Gera `dist/`. A constante `FORMSPREE_ENDPOINT` é o endereço do formulário |
 | `docs/screenshots/` | Capturas de tela usadas na revisão |
 
 As dez URLs, com barra no final, são:
@@ -40,7 +39,7 @@ python3 build.py
 python3 -m http.server 4173 --directory dist
 ```
 
-Abra `http://127.0.0.1:4173/`. O servidor Python não executa a função do formulário.
+Abra `http://127.0.0.1:4173/`. Esse servidor não aplica `_redirects` nem `_headers`. As URLs antigas de anexo abrem a página HTML de reserva. O formulário só envia de verdade depois que `FORMSPREE_ENDPOINT` no `build.py` tiver a URL do Formspree.
 
 ## Imagens e fontes
 
@@ -54,69 +53,79 @@ No topo de `/imprensa/` está a matéria da Globo (TEM Notícias 1ª Edição �
 
 Logo abaixo, o arquivo enviado pela Erika (`Post 01.mp4`) está publicado em `assets/video/post-01.mp4`: H.264, cerca de 2,9 MB, com pôster WebP. O player tem controles, `playsinline` e `preload="none"`, sem reprodução automática.
 
-## Publicar no Cloudflare Pages
+## Publicar na UQBITZ
 
-O DNS do domínio já está na Cloudflare. Não troque o registro enquanto o site novo não estiver conferido: o WordPress continua no ar até essa troca.
+A UQBITZ deve servir este projeto como site estático. Não há função de servidor: o antigo `functions/api/contato.js` (Cloudflare Pages) foi removido, porque esse runtime não executa Pages Functions e o formulário agora sai direto do navegador para o Formspree.
 
-Caminho com Git (GitHub ou GitLab, que é o que o Pages conecta hoje):
+No projeto estático da UQBITZ:
 
-1. Envie este repositório para o GitHub ou o GitLab.
-2. No painel da Cloudflare: Workers & Pages → Create → Pages → Connect to Git.
-3. Build command: `python3 build.py`
-4. Build output directory: `dist`
-5. O diretório `functions/` fica na raiz do repositório. O Pages publica essas funções junto com o `dist/`. Não mova `functions/` para dentro de `dist/`.
-6. Variáveis do formulário: veja a seção seguinte. Defina-as em Production (e em Preview, se quiser testar antes).
+1. Comando de build: `python3 build.py`
+2. Diretório publicado: `dist`
+3. Não cadastre variável de ambiente para o formulário. O único lugar do endpoint é `FORMSPREE_ENDPOINT` no `build.py`.
 
-Caminho sem Git, a partir desta pasta:
+O painel também aceita deploy por Git ou pela CLI (`uqbitz deploy`). Este repositório não faz esse passo e não mexe no DNS. Aponte `www.analisenutricional.com.br` só quando a prévia estiver conferida. Os links canônicos usam `https://www.analisenutricional.com.br/`.
 
-```bash
-npx wrangler pages deploy dist --project-name analise-nutricional
-```
+`dist/_redirects` e `dist/_headers` continuam no pacote para um host que leia esse formato. A UQBITZ pode ignorar os dois. Cada URL da lista abaixo também existe em `dist/` como uma página HTML mínima, com `link rel="canonical"` e `<meta http-equiv="refresh" content="0; url=...">`, mais um link visível. O `sitemap.xml` lista só as dez páginas. O `robots.txt` aponta para esse sitemap. Essas páginas de reserva levam `noindex`.
 
-O Wrangler envia o `dist/` e, quando o comando roda na raiz do projeto, também envia `functions/`. Confira no painel se a rota `/api/contato` existe antes de apontar o domínio.
+O Universal Analytics `UA-9983612-46` foi removido. Há um comentário no `src/layout.html` para um GA4 futuro. Se descomentar, inclua `https://www.googletagmanager.com` e `https://www.google-analytics.com` em `script-src` e `connect-src` no `src/_headers`. O mesmo arquivo já libera `https://formspree.io` em `connect-src` e `form-action`, para o caso de o host aplicar o `_headers`.
 
-Para testar a função na máquina:
+### Redirecionamentos 301
 
-```bash
-npx wrangler pages dev dist
-```
+São 76 caminhos (38 pares, com e sem barra no final): os 37 anexos do `attachment-sitemap.xml` do Yoast e o feed do WordPress. A fonte editável é `src/_redirects`. O formato abaixo não depende de host: o caminho antigo vai para o destino.
 
-## Apontar o domínio
+Para a home (`/`):
 
-Quando a prévia estiver boa:
+- `/feed` e `/feed/`
+- `/home/correndo` e `/home/correndo/`
+- `/home/frutas` e `/home/frutas/`
+- `/home/lousa` e `/home/lousa/`
+- `/home/ovos` e `/home/ovos/`
 
-1. No projeto Pages, abra Custom domains.
-2. Adicione `www.analisenutricional.com.br` e `analisenutricional.com.br`.
-3. A Cloudflare oferece criar ou atualizar o DNS, porque a zona já está na conta. Aceite só nesse momento. O `www` deve ir para o Pages. O endereço sem `www` pode redirecionar para o `www`: os links canônicos usam `https://www.analisenutricional.com.br/`.
-4. SSL/TLS da zona: Full.
+Para a imprensa (`/imprensa/`):
 
-Os arquivos `dist/_redirects` e `dist/_headers` passam a valer assim que o Pages assume o domínio. Há redirecionamento 301 dos 37 anexos listados no `attachment-sitemap.xml` do Yoast (quatro da home e 33 da imprensa) e de `/feed` e `/feed/` para a home. O `sitemap.xml` lista só as dez páginas. O `robots.txt` aponta para esse sitemap.
-
-O Universal Analytics `UA-9983612-46` foi removido. Há um comentário no `src/layout.html` para um GA4 futuro. Se descomentar, inclua `https://www.googletagmanager.com` e `https://www.google-analytics.com` em `script-src` e `connect-src` no `src/_headers`.
+- `/imprensa/revista-witch-maio-2005-capa` e `/imprensa/revista-witch-maio-2005-capa/`
+- `/imprensa/revista-witch-maio-2005` e `/imprensa/revista-witch-maio-2005/`
+- `/imprensa/revista-uma-novembro-2006-capa` e `/imprensa/revista-uma-novembro-2006-capa/`
+- `/imprensa/revista-uma-novembro-2006` e `/imprensa/revista-uma-novembro-2006/`
+- `/imprensa/revista-running-novembro-2007` e `/imprensa/revista-running-novembro-2007/`
+- `/imprensa/revista-v02-fevereiro-2008-capa` e `/imprensa/revista-v02-fevereiro-2008-capa/`
+- `/imprensa/revista-v02-fevereiro-2008` e `/imprensa/revista-v02-fevereiro-2008/`
+- `/imprensa/revista-sabor-e-vida-diabeticos-marco-2008-capa` e `/imprensa/revista-sabor-e-vida-diabeticos-marco-2008-capa/`
+- `/imprensa/revista-sabor-e-vida-diabeticos-marco-2008` e `/imprensa/revista-sabor-e-vida-diabeticos-marco-2008/`
+- `/imprensa/10685228_10152721280037733_46988646_n` e `/imprensa/10685228_10152721280037733_46988646_n/`
+- `/imprensa/10668177_10152721280097733_906084399_n` e `/imprensa/10668177_10152721280097733_906084399_n/`
+- `/imprensa/10699329_10152721280142733_1487931710_n` e `/imprensa/10699329_10152721280142733_1487931710_n/`
+- `/imprensa/1977121_661059110680775_7956806892279306735_n` e `/imprensa/1977121_661059110680775_7956806892279306735_n/`
+- `/imprensa/10360409_661058964014123_7070172079711146299_n` e `/imprensa/10360409_661058964014123_7070172079711146299_n/`
+- `/imprensa/10644557_658528257600527_8081535423314796357_n` e `/imprensa/10644557_658528257600527_8081535423314796357_n/`
+- `/imprensa/attachment/1` e `/imprensa/attachment/1/`
+- `/imprensa/attachment/2` e `/imprensa/attachment/2/`
+- `/imprensa/attachment/3` e `/imprensa/attachment/3/`
+- `/imprensa/544930_658261477627205_4617778264236802178_n` e `/imprensa/544930_658261477627205_4617778264236802178_n/`
+- `/imprensa/544930_658261477627205_4617778264236802178_n-2` e `/imprensa/544930_658261477627205_4617778264236802178_n-2/`
+- `/imprensa/attachment/4` e `/imprensa/attachment/4/`
+- `/imprensa/10945549_716000165186669_2042883935854838584_n` e `/imprensa/10945549_716000165186669_2042883935854838584_n/`
+- `/imprensa/10410529_716000188520000_5684497793337468467_n` e `/imprensa/10410529_716000188520000_5684497793337468467_n/`
+- `/imprensa/photogrid_1429730473094` e `/imprensa/photogrid_1429730473094/`
+- `/imprensa/1-2` e `/imprensa/1-2/`
+- `/imprensa/2-2` e `/imprensa/2-2/`
+- `/imprensa/1-2-2` e `/imprensa/1-2-2/`
+- `/imprensa/2-2-2` e `/imprensa/2-2-2/`
+- `/imprensa/1-4` e `/imprensa/1-4/`
+- `/imprensa/2-4` e `/imprensa/2-4/`
+- `/imprensa/screencapture-istoe-br-5-metas-de-saude-para-voce-incluir-na-sua-lista-de-resolucoes-de-ano-novo-2022-10-10-16_33_17` e `/imprensa/screencapture-istoe-br-5-metas-de-saude-para-voce-incluir-na-sua-lista-de-resolucoes-de-ano-novo-2022-10-10-16_33_17/`
+- `/imprensa/screencapture-istoe-br-5-metas-de-saude-para-voce-incluir-na-sua-lista-de-resolucoes-de-ano-novo-2022-10-10-16_33_17-2` e `/imprensa/screencapture-istoe-br-5-metas-de-saude-para-voce-incluir-na-sua-lista-de-resolucoes-de-ano-novo-2022-10-10-16_33_17-2/`
+- `/imprensa/2022-pexels` e `/imprensa/2022-pexels/`
 
 ## Formulário
 
-A página de contato envia `POST` para `/api/contato` com Nome, Email, Telefone e Mensagem. O campo `contato_extra` é um honeypot: se vier preenchido, a função finge que enviou e não manda e-mail.
+A página de contato pede Nome, Email, Telefone e Mensagem e envia `POST` direto do navegador para o Formspree. Não há backend.
 
-Sem configuração, a função responde 503 e a página pede para usar WhatsApp ou e-mail. Escolha um dos dois modos e grave as variáveis no projeto Pages (Settings → Variables and Secrets). Não coloque chave nenhuma no Git.
+Fernando cria o formulário em [formspree.io](https://formspree.io) e cola a URL (`https://formspree.io/f/xxxxxxxx`) em `FORMSPREE_ENDPOINT`, no topo do `build.py`. É o único lugar. Depois é rodar `python3 build.py` de novo. Enquanto o valor estiver vazio, ou ainda for o marcador `xxxxxxxx`, o botão não envia a mensagem a lugar nenhum e a página mostra o caminho de WhatsApp e e-mail.
 
-**Resend**
+O campo `_gotcha` continua fora da tela. É o honeypot do Formspree: se vier preenchido, o JavaScript finge que enviou e não faz o `POST`. Sem JavaScript, o Formspree descarta esse envio sozinho. O nome antigo, `contato_extra`, saiu porque o Formspree só ignora o campo chamado `_gotcha`.
 
-| Variável | Valor |
-| --- | --- |
-| `RESEND_API_KEY` | Chave da API Resend |
-| `CONTACT_FROM` | Remetente verificado, por exemplo `Análise Nutricional <contato@analisenutricional.com.br>` |
-| `CONTACT_TO` | Opcional. Se faltar, o destino é `analisenutricional@gmail.com` |
-
-O endereço em `CONTACT_FROM` precisa estar verificado na Resend. Isso pode exigir registros DNS da Resend na mesma zona; faça isso à parte da troca do site.
-
-**Formspree**, se não houver Resend:
-
-| Variável | Valor |
-| --- | --- |
-| `FORMSPREE_ENDPOINT` | `https://formspree.io/f/xxxxxxxx` |
-
-A função encaminha o formulário para esse endpoint. O Resend tem prioridade quando `RESEND_API_KEY` e `CONTACT_FROM` existem.
+Com JavaScript, o envio usa `fetch` e `Accept: application/json`. Se a rede falhar, o Formspree recusar ou o endpoint ainda não existir, o texto ao lado do botão passa a ser: “Não foi possível enviar agora”, com links para o WhatsApp e para `analisenutricional@gmail.com`. Sem JavaScript, o formulário faz o `POST` nativo para a mesma URL (quando ela já está configurada) e um aviso `<noscript>` aponta para os mesmos dois canais.
 
 ## O que ficou de fora ou parece desatualizado
 

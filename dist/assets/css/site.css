@@ -499,6 +499,7 @@ button[type="submit"]:disabled { opacity: 0.7; cursor: progress; }
 .form-status { min-height: 1.5rem; margin: 0; font-weight: 650; }
 .form-status.is-error { color: #8d1d1d; }
 .form-status.is-ok { color: var(--spruce); }
+.form-status a { font-weight: 700; text-decoration: underline; }
 
 .hp {
   position: absolute;

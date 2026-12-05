@@ -93,12 +93,13 @@
         <p><a class="btn btn-primary" href="https://wa.me/5511992243247?text=Ol%C3%A1%2C%20Erika!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20acompanhamento%20nutricional.">Chamar no WhatsApp</a></p>
       </article>
     </div>
-    <form id="contato-form" class="panel form-grid" action="/api/contato" method="post">
+    <form id="contato-form" class="panel form-grid" method="post" action="/contato/" data-formspree="">
       <h2>Mensagem</h2>
       <div class="hp" aria-hidden="true">
-        <label for="contato_extra">Deixe este campo em branco</label>
-        <input id="contato_extra" name="contato_extra" type="text" tabindex="-1" autocomplete="off">
+        <label for="_gotcha">Deixe este campo em branco</label>
+        <input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
       </div>
+      <input type="hidden" name="_subject" value="Mensagem pelo site — Análise Nutricional">
       <div>
         <label for="nome">Nome</label>
         <input id="nome" name="nome" type="text" required maxlength="200" autocomplete="name">
@@ -117,6 +118,10 @@
       </div>
       <button type="submit">Enviar</button>
       <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      <template id="form-fallback">Não foi possível enviar agora. Chame no <a href="https://wa.me/5511992243247?text=Ol%C3%A1%2C%20Erika!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20acompanhamento%20nutricional.">WhatsApp</a> ou escreva para <a href="mailto:analisenutricional@gmail.com">analisenutricional@gmail.com</a>.</template>
+      <noscript>
+        <p class="form-status">Se o formulário não confirmar o envio, chame no <a href="https://wa.me/5511992243247?text=Ol%C3%A1%2C%20Erika!%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20acompanhamento%20nutricional.">WhatsApp</a> ou escreva para <a href="mailto:analisenutricional@gmail.com">analisenutricional@gmail.com</a>.</p>
+      </noscript>
     </form>
   </div>
 </div>

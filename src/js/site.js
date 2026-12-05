@@ -31,40 +31,54 @@
   var form = document.querySelector("#contato-form");
   if (!form) return;
   var status = document.querySelector("#form-status");
+  var fallback = document.querySelector("#form-fallback");
+
+  function showFallback() {
+    status.className = "form-status is-error";
+    status.replaceChildren();
+    if (fallback && fallback.content) status.appendChild(fallback.content.cloneNode(true));
+    else status.textContent = "Não foi possível enviar agora. Use o WhatsApp ou o e-mail.";
+  }
+
   form.addEventListener("submit", function (event) {
-    event.preventDefault();
     status.textContent = "";
     status.className = "form-status";
     if (!form.checkValidity()) {
+      event.preventDefault();
       form.reportValidity();
       return;
     }
+    var trap = form.querySelector("[name=_gotcha]");
+    if (trap && trap.value) {
+      event.preventDefault();
+      status.className = "form-status is-ok";
+      status.textContent = "Mensagem enviada. Obrigada pelo contato.";
+      form.reset();
+      return;
+    }
+    var endpoint = (form.getAttribute("data-formspree") || "").trim();
+    var ready = endpoint.indexOf("https://formspree.io/") === 0 && endpoint.indexOf("xxxxxxxx") === -1;
+    if (!ready) {
+      event.preventDefault();
+      showFallback();
+      return;
+    }
+    if (!window.fetch) return;
+    event.preventDefault();
     var button = form.querySelector("button[type=submit]");
     button.disabled = true;
-    fetch(form.action, {
+    fetch(endpoint, {
       method: "POST",
       body: new FormData(form),
       headers: { Accept: "application/json" }
     })
       .then(function (response) {
-        return response.json().then(function (data) {
-          return { ok: response.ok, data: data };
-        });
+        if (!response.ok) throw new Error("form");
+        status.className = "form-status is-ok";
+        status.textContent = "Mensagem enviada. Obrigada pelo contato.";
+        form.reset();
       })
-      .then(function (result) {
-        if (result.ok && result.data.ok) {
-          status.classList.add("is-ok");
-          status.textContent = result.data.message || "Mensagem enviada. Obrigada pelo contato.";
-          form.reset();
-        } else {
-          status.classList.add("is-error");
-          status.textContent = (result.data && result.data.error) || "Não foi possível enviar. Use o WhatsApp ou o e-mail.";
-        }
-      })
-      .catch(function () {
-        status.classList.add("is-error");
-        status.textContent = "Sem conexão com o formulário. Ligue, escreva ou chame no WhatsApp.";
-      })
+      .catch(showFallback)
       .then(function () {
         button.disabled = false;
       });
