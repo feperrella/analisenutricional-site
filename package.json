@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "python3 build.py",
+    "build": "sh -c 'if command -v python3 >/dev/null 2>&1; then exec python3 build.py; else echo \"python3 not available; using committed dist\"; fi'",
+    "start": "sh -c 'if command -v node >/dev/null 2>&1; then exec node server.mjs; else exec bun server.mjs; fi'",
     "serve": "python3 -m http.server 4173 --directory dist"
   }
 }
