@@ -52,11 +52,7 @@ As fontes são [Source Sans 3](assets/fonts/OFL-source-sans-3.txt) e [Condiment]
 
 No topo de `/imprensa/` está a matéria da Globo (TEM Notícias 1ª Edição – Sorocaba/Jundiaí, novembro de 2026). O Globoplay responde com `X-Frame-Options: SAMEORIGIN`, então um iframe do player não abre em outro site. A página usa um card com a miniatura oficial e o link [globoplay.globo.com/v/15178870](https://globoplay.globo.com/v/15178870).
 
-Abaixo há um espaço marcado para o arquivo **Post 01.mp4**:
-
-1. Copie o vídeo para `assets/video/post-01.mp4`.
-2. Em `content/pages/imprensa.html`, descomente o bloco `SLOT Post 01.mp4`.
-3. Rode `python3 build.py`.
+Logo abaixo, o arquivo enviado pela Erika (`Post 01.mp4`) está publicado em `assets/video/post-01.mp4`: H.264, cerca de 2,9 MB, com pôster WebP. O player tem controles, `playsinline` e `preload="none"`, sem reprodução automática.
 
 ## Publicar no Cloudflare Pages
 

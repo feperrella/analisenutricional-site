@@ -1,2 +1,0 @@
-Coloque aqui o arquivo Post 01.mp4 com o nome post-01.mp4.
-Depois descomente o player em content/pages/imprensa.html e rode python3 build.py.
